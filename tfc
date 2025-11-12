@@ -1,0 +1,64 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Main extends JFrame implements ActionListener {
+    private JRadioButton red, yellow, green;
+    private JPanel panel;
+    private ButtonGroup group;
+
+    public Main() {
+        setTitle("Traffic Light Controller");
+        setSize(300, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new FlowLayout());
+
+        red = new JRadioButton("Red");
+        yellow = new JRadioButton("Yellow");
+        green = new JRadioButton("Green");
+
+        group = new ButtonGroup();
+        group.add(red);
+        group.add(yellow);
+        group.add(green);
+
+        red.addActionListener(this);
+        yellow.addActionListener(this);
+        green.addActionListener(this);
+
+        panel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.setColor(Color.BLACK);
+                g.fillRect(100, 30, 80, 220);
+
+                // Draw lights
+                g.setColor(red.isSelected() ? Color.RED : Color.GRAY);
+                g.fillOval(120, 50, 40, 40);
+
+                g.setColor(yellow.isSelected() ? Color.YELLOW : Color.GRAY);
+                g.fillOval(120, 110, 40, 40);
+
+                g.setColor(green.isSelected() ? Color.GREEN : Color.GRAY);
+                g.fillOval(120, 170, 40, 40);
+            }
+        };
+
+        panel.setPreferredSize(new Dimension(280, 280));
+
+        add(red);
+        add(yellow);
+        add(green);
+        add(panel);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        panel.repaint();  
+    }
+
+    public static void main(String[] args) {
+        new Main().setVisible(true);
+    }
+}
